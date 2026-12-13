@@ -1,0 +1,196 @@
+# yaml-language-server: $schema=https://modernci.dev/schema/ci.json
+# Imported from .github/workflows/announce.yml, .github/workflows/apt.yml, .github/workflows/arch.yml, .github/workflows/ci.yml, .github/workflows/flash-report-setup.yml, .github/workflows/pages.yml, .github/workflows/rpm.yml, .github/workflows/version-guard.yml by import-github-actions 0.0.0.
+# Would extend: pack/node (check packs are not in the config yet; the flattened equivalent is below).
+# Scripts read GITHUB_* variables: needs env_compat: github.
+caches:
+  node:
+    adapter: "node"
+checks:
+  # from .github/workflows/ci.yml:16 (job build)
+  # would extend: pack/node (from actions/setup-node at line 23)
+  # NOT CONVERTED line 50: codecov/codecov-action (coverage upload; would be a compat step with required: false)
+  build:
+    run: |-
+      set -e
+      npm ci
+      # Test application scripts with coverage
+      (
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      node --test --experimental-test-coverage --test-coverage-include='scripts/**/*.mjs' --test-coverage-include='src/**/*.mjs' --test-coverage-include='src/**/*.js' --test-coverage-exclude='**/*.test.mjs' --test-reporter=spec --test-reporter-destination=stdout --test-reporter=lcov --test-reporter-destination=lcov.info scripts/*.test.mjs
+      )
+      # Fuzz path, manifest and revision inputs
+      node scripts/fuzz-inputs.mjs 100000 20261117
+      (
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      npm run build
+      )
+    tools:
+      "node": "26"
+    caches: ["node"]
+  # from .github/workflows/pages.yml:28 (job deploy)
+  # would extend: pack/node (from actions/setup-node at line 47)
+  # NOT CONVERTED line 130: uses cloudflare/wrangler-action@v3 (needs actions-compat)
+  deploy:
+    run: |-
+      set -e
+      # Withdraw audited corrupt firmware and verify replacements before exposing links
+      (
+      export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN}"
+      export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID}"
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      python3 scripts/td05-replacement.py
+      )
+      npm ci
+      # Download staged firmware release
+      (
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      export RELEASE_TAG='${{ inputs.firmware_release }}'
+      gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern firmware-assets.tar.gz --dir "$RUNNER_TEMP/firmware-download"
+      )
+      # Validate staged archive
+      node scripts/firmware-release.mjs extract "$RUNNER_TEMP/firmware-download/firmware-assets.tar.gz" "$RUNNER_TEMP/firmware-stage"
+      # Require capabilities from the deployed Modify release
+      (
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      export FIRMWARE_RELEASE='${{ inputs.firmware_release }}'
+      if [ -n "$FIRMWARE_RELEASE" ]; then
+        node scripts/check-released-modify.mjs "$RUNNER_TEMP/firmware-stage/firmware-capabilities.json"
+      else
+        node scripts/check-released-modify.mjs src/data/firmware-capabilities.json
+      fi
+      )
+      # Install pinned firmware uploader
+      npm install --no-save --package-lock=false wrangler@4.143.0
+      # Upload and verify firmware before exposing download links
+      (
+      export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN}"
+      export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID}"
+      export FIRMWARE_R2_ACCESS='${{ vars.FIRMWARE_R2_ACCESS }}'
+      node scripts/firmware-release.mjs publish "$RUNNER_TEMP/firmware-stage" --keep-existing
+      )
+      # Withdraw proven-invalid firmware objects
+      (
+      export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN}"
+      export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID}"
+      export FIRMWARE_R2_ACCESS='${{ vars.FIRMWARE_R2_ACCESS }}'
+      node scripts/firmware-withdraw.mjs
+      )
+      (
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      export PUBLIC_FIRMWARE_TURNSTILE_SITEKEY='${{ vars.PUBLIC_FIRMWARE_TURNSTILE_SITEKEY }}'
+      npm run build
+      )
+      # Backfill independent source confirmations
+      (
+      export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN}"
+      export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID}"
+      npx wrangler d1 execute freemkv-firmware-verifications-preview --remote --file=migrations/0003_crossflash_source_confirmations.sql
+      npx wrangler d1 execute freemkv-firmware-verifications --remote --file=migrations/0003_crossflash_source_confirmations.sql
+      )
+      # Preserve firmware confirmations by content hash
+      (
+      export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN}"
+      export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID}"
+      npx wrangler d1 execute freemkv-firmware-verifications-preview --remote --file=migrations/0004_content_bound_verification_keys.sql
+      npx wrangler d1 execute freemkv-firmware-verifications --remote --file=migrations/0004_content_bound_verification_keys.sql
+      )
+      # Add flash report firmware input metadata
+      (
+      export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN}"
+      export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID}"
+      for database in freemkv-firmware-verifications-preview freemkv-firmware-verifications; do
+        if ! npx wrangler d1 execute "$database" --remote --command='SELECT firmware_inputs_json FROM flash_report_requests LIMIT 0' >/dev/null 2>&1; then
+          npx wrangler d1 execute "$database" --remote --file=migrations/0005_flash_report_firmware_inputs.sql
+        fi
+      done
+      )
+    tools:
+      "node": "26"
+    class: after
+    on: landed
+    timeout: 1800
+    env:
+      FREEMKV_RELEASE_PROVENANCE: ""
+    caches: ["node"]
+  # from .github/workflows/pages.yml:150 (job archive)
+  # would extend: pack/node (from actions/setup-node at line 164)
+  archive:
+    run: |-
+      set -e
+      npm ci
+      # Download staged firmware release
+      (
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      export RELEASE_TAG='${{ inputs.firmware_release }}'
+      gh release download "$RELEASE_TAG" --repo "$GITHUB_REPOSITORY" --pattern firmware-assets.tar.gz --dir "$RUNNER_TEMP/firmware-download"
+      )
+      # Validate staged archive
+      node scripts/firmware-release.mjs extract "$RUNNER_TEMP/firmware-download/firmware-assets.tar.gz" "$RUNNER_TEMP/firmware-stage"
+      # Install pinned firmware uploader
+      npm install --no-save --package-lock=false wrangler@4.143.0
+      # Materialize and verify complete firmware inventory
+      (
+      export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN}"
+      export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID}"
+      export FIRMWARE_R2_ACCESS='${{ vars.FIRMWARE_R2_ACCESS }}'
+      node scripts/firmware-release.mjs publish "$RUNNER_TEMP/firmware-stage" --keep-existing --keep-local-payloads
+      )
+      # Retain and verify latest full firmware archive
+      (
+      export CLOUDFLARE_API_TOKEN="${CLOUDFLARE_API_TOKEN}"
+      export CLOUDFLARE_ACCOUNT_ID="${CLOUDFLARE_ACCOUNT_ID}"
+      node scripts/firmware-release.mjs archive "$RUNNER_TEMP/firmware-stage" "$RUNNER_TEMP/firmware-download/firmware-full.tar.gz"
+      python -m unittest discover -s scripts -p test_firmware_archive_upload.py
+      python -m pip install boto3==1.43.109
+      python scripts/firmware-archive-upload.py "$RUNNER_TEMP/firmware-download/firmware-full.tar.gz"
+      )
+      # Remove temporary GitHub firmware archive
+      (
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      export RELEASE_TAG='${{ inputs.firmware_release }}'
+      gh release delete-asset "$RELEASE_TAG" firmware-assets.tar.gz --repo "$GITHUB_REPOSITORY" --yes
+      )
+      # Remove local firmware payloads after verified archival
+      rm -rf "$RUNNER_TEMP/firmware-stage" "$RUNNER_TEMP/firmware-download"
+    tools:
+      "node": "26"
+    needs: ["deploy"]
+    class: after
+    on: landed
+    required: false
+    timeout: 1800
+    caches: ["node"]
+  # from .github/workflows/version-guard.yml:14 (job version-guard)
+  version-guard:
+    run: |-
+      set -e
+      # Site version must not lead freemkv's latest release
+      (
+      export GH_TOKEN="${GITHUB_TOKEN}"
+      set -euo pipefail
+      # freemkv/freemkv's most-recent release tag (strips leading `v`).
+      released=$(gh api repos/freemkv/freemkv/releases/latest --jq '.tag_name' | sed 's/^v//')
+      echo "freemkv/freemkv latest release: $released"
+
+      # Highest `## X.Y.Z` heading in the site changelog. Firmware releases
+      # have their own page (/docs/flash-changelog/) and never appear here.
+      latest_cl=$(grep -Eo '^## [0-9]+\.[0-9]+\.[0-9]+' src/content/docs/docs/changelog.md \
+        | sed 's/^## //' | sort -V | tail -1)
+      echo "changelog latest entry:         ${latest_cl:-<none>}"
+
+      fail=0
+      # Semver-aware comparison via `sort -V`. If the largest version
+      # (site vs released) is NOT the released one, the site is ahead.
+      check_ahead() {
+        local name=$1 v=$2
+        [ -z "$v" ] && return 0
+        local top
+        top=$(printf '%s\n%s\n' "$v" "$released" | sort -V | tail -1)
+        if [ "$top" != "$released" ]; then
+          echo "::error file=$3::$name is $v but freemkv/freemkv latest is $released — the site is advertising a version that hasn't shipped yet. Wait for release-orchestrate to advance freemkv/freemkv main, then push the site update."
+          fail=1
+        fi
+      }
+      check_ahead "changelog"     "$latest_cl" "src/content/docs/docs/changelog.md"
+      exit $fail
+      )
