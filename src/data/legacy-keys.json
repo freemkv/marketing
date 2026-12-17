@@ -3237,6 +3237,14 @@
       "status": "published"
     },
     {
+      "basis": "projection",
+      "key": "pioneer/BDR-209MIR/SAT%208F00/1.54/6eef02b0b923daf7df492dc303d20d86cf0504040a0efa4c475d54e886d300c7.tar",
+      "model": "BDR-209MIR",
+      "new_key": "fw/pioneer/6eef02b0b923daf7df492dc303d20d86cf0504040a0efa4c475d54e886d300c7.tar",
+      "sha256": "6eef02b0b923daf7df492dc303d20d86cf0504040a0efa4c475d54e886d300c7",
+      "status": "published"
+    },
+    {
       "basis": "projection+site",
       "key": "pioneer/BDR-209UBK/SAT%208600/1.20/bf91df19f6a767eb6bf6562ee59a5335332d5a020135a32774e3fb320fb8048d.tar",
       "model": "BDR-209UBK",
@@ -4134,10 +4142,10 @@
     },
     {
       "basis": "projection",
-      "key": "pioneer/BDR-212BK/SAT%208F00/1.00/cfa64555d1ef757f223cbb0952ee84741082790bfb1a4994883a613ea0c339bd.tar",
+      "key": "pioneer/BDR-212BK/SAT%208F00/1.00/37e3d476eadb121087a56e1f9b206a10ae5d1725b685e790b9ef84eaf1fd3b94.tar",
       "model": "BDR-212BK",
-      "new_key": "fw/pioneer/cfa64555d1ef757f223cbb0952ee84741082790bfb1a4994883a613ea0c339bd.tar",
-      "sha256": "cfa64555d1ef757f223cbb0952ee84741082790bfb1a4994883a613ea0c339bd",
+      "new_key": "fw/pioneer/37e3d476eadb121087a56e1f9b206a10ae5d1725b685e790b9ef84eaf1fd3b94.tar",
+      "sha256": "37e3d476eadb121087a56e1f9b206a10ae5d1725b685e790b9ef84eaf1fd3b94",
       "status": "published"
     },
     {
@@ -4351,6 +4359,14 @@
       "model": "BDR-212JBK",
       "new_key": "fw/pioneer/b7cc5b11411d51e87a2b6676835cbc99ab8ac07e66085d5e9b5a4311d097ec12.tar",
       "sha256": "b7cc5b11411d51e87a2b6676835cbc99ab8ac07e66085d5e9b5a4311d097ec12",
+      "status": "published"
+    },
+    {
+      "basis": "projection",
+      "key": "pioneer/BDR-212M/SAT%208F00/1.00/d4026394d51309e982e6f3159652c81444d0f9c1135e231f4c8b379b05c72ade.tar",
+      "model": "BDR-212M",
+      "new_key": "fw/pioneer/d4026394d51309e982e6f3159652c81444d0f9c1135e231f4c8b379b05c72ade.tar",
+      "sha256": "d4026394d51309e982e6f3159652c81444d0f9c1135e231f4c8b379b05c72ade",
       "status": "published"
     },
     {
