@@ -54,6 +54,17 @@ test('the real catalogue: all packages reachable, old model names searchable, no
   for (const l of ['BU12 (Buffalo)', 'BW42 (HP)', 'BN12', 'U101']) assert.ok(bu40.includes(l), l);
 });
 
+test('a model lists the other names it goes by, for "Model (alias)" search results', () => {
+  const c = catalog();
+  c.identities.find(i => i.key === 'pioneer:8D30:ID35').revisions[0].packages[0].internal_model = 'BDR-212T';
+  const d = finderPageData(buildFinderData({ catalog: c, mediatek: mediatek() }), { legacy: [...mediatek(), ...pioneer()] });
+  const row = model(d, 'BDR-XD07');
+  assert.ok(row.x.includes('BDR-212T'), JSON.stringify(row.x));
+  assert.ok(row.t.includes('212t'));
+  assert.ok(!row.x.some(n => n.toUpperCase().replace(/[^A-Z0-9]/g, '') === 'BDRXD07'));
+  assert.equal(new Set(row.x.map(n => n.toUpperCase().replace(/[^A-Z0-9]/g, ''))).size, row.x.length);
+});
+
 test('versions are labelled by revision plus edition (Pioneer: and SAT on every row)', () => {
   const d = page();
   assert.deepEqual(labels(d, 'BDR-XD07'), ['1.10 ID35 · SAT 8D30', '1.10 ID36 · SAT 8D30']);

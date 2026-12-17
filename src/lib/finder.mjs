@@ -529,11 +529,15 @@ export function finderPageData(data, { legacy = [], keys = true } = {}) {
     if (!isProtocolAlias) addName(row.model, NAME_RANK.legacy, ks);
   }
   const terms = new Map(data.identities.map(i => [i.key, [hardwareLabel(i), i.hardware, destinationLabel(i), identityBrand(i), ...i.platforms, ...i.embeddedModels]]));
+  // Every other name an identity goes by, so a search that matched one of
+  // them can say which ("BW-16D1H-U (BDR-212T)").
+  const aliasNames = new Map(data.identities.map(i => [i.key, new Set()]));
   for (const a of data.aliases) {
     const ks = a.targets.filter(k => idIdx.has(k));
     const displayNames = ['release', 'release-note'].includes(a.kind) ? releaseNames(a.display) : [a.display];
     for (const k of ks) {
       terms.get(k).push(a.display, ...displayNames);
+      for (const name of [a.display, ...displayNames]) if (String(name ?? '').trim()) aliasNames.get(k).add(String(name).trim());
       const out = identities[idIdx.get(k)].out;
       const role = ({ inquiry: 'Inquiry model', firmware: 'Inquiry model', retail: 'Retail model', release: 'Release label', 'release-note': 'Retail model', oem: 'OEM label' })[a.kind];
       for (const name of displayNames)
@@ -669,8 +673,11 @@ export function finderPageData(data, { legacy = [], keys = true } = {}) {
       : supported(rows[b]) - supported(rows[a]) || namedEdition(rows[b]) - namedEdition(rows[a]) || compareRevision(versions[rows[b].v].r, versions[rows[a].v].r) ||
         realId(rows[b].i) - realId(rows[a].i) || String(rows[a].i.hardware).localeCompare(String(rows[b].i.hardware)) || a - b);
     const a = alsoSoldAs(row.m, ids);
+    const own = compact(row.m);
+    const x = [...new Map(ids.flatMap(i => [...aliasNames.get(i.key) ?? []])
+      .filter(n => compact(n) && compact(n) !== own).map(n => [compact(n), n])).values()].sort((p, q) => p.localeCompare(q));
     return { m: row.m, t: searchText([row.m, ...new Set(ids.map(identityBrand)), ...ids.flatMap(i => terms.get(i.key) ?? [])]), v: rows.map(({ v }, n) => [v, labels[n]]), o,
-      ...(a.length ? { a } : {}) };
+      ...(a.length ? { a } : {}), ...(x.length ? { x } : {}) };
   });
   return { packages, versions, identities: identities.map(x => x.out), models };
 }
