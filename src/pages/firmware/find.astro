@@ -474,11 +474,30 @@ import '../../styles/site.css';
             searchCombo.classList.toggle('is-at-end', atEnd);
           }
 
+          function nameText(name) {
+            return String(name).toLowerCase().replace(/[_-]+/g, ' ') + ' ' + compact(name).toLowerCase();
+          }
+
+          // The other name (`d.x`) a search matched when the model name alone
+          // does not: "212T" lists "BW-16D1H-U (BDR-212T)".
+          function matchedAlias(d, terms) {
+            if (!terms.length || !d.x) return '';
+            var own = nameText(d.m);
+            var missing = terms.filter(function (term) { return own.indexOf(term) === -1; });
+            if (!missing.length) return '';
+            for (var k = 0; k < d.x.length; k++) {
+              var text = nameText(d.x[k]);
+              if (missing.every(function (term) { return text.indexOf(term) !== -1; })) return d.x[k];
+            }
+            return '';
+          }
+
           function addOption(d) {
             var li = document.createElement('li');
             li.className = 'picker-option';
             li.setAttribute('role', 'option');
-            li.textContent = d.m + ' (' + d.v.length + ')';
+            var alias = matchedAlias(d, queryTerms(searchInput.value));
+            li.textContent = d.m + (alias ? ' (' + alias + ')' : '') + ' (' + d.v.length + ')';
             li.addEventListener('mousedown', function (e) {
               e.preventDefault();
               choose(d);

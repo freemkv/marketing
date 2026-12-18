@@ -8506,6 +8506,14 @@
     },
     {
       "basis": "projection",
+      "key": "pioneer/BDR-UD03/SAT%208511/1.11/031688d88318e92c090cee0b8808348056f8270d44abb5cf0f3d49809ad0b95e.tar",
+      "model": "BDR-UD03",
+      "new_key": "fw/pioneer/031688d88318e92c090cee0b8808348056f8270d44abb5cf0f3d49809ad0b95e.tar",
+      "sha256": "031688d88318e92c090cee0b8808348056f8270d44abb5cf0f3d49809ad0b95e",
+      "status": "published"
+    },
+    {
+      "basis": "projection",
       "key": "pioneer/BDR-UD03/SAT%208511/1.14/e1a3b5d5cea4b052dbc375910a9f66f5407bd298493f32be180c86fc49f347e8.tar",
       "model": "BDR-UD03",
       "new_key": "fw/pioneer/e1a3b5d5cea4b052dbc375910a9f66f5407bd298493f32be180c86fc49f347e8.tar",
