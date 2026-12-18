@@ -2,21 +2,21 @@ Origin: freemkv
 Label: freemkv
 Suite: stable
 Codename: stable
-Date: Wed, 25 Nov 2026 21:26:54 GMT
+Date: Fri, 18 Dec 2026 00:31:40 GMT
 Architectures: amd64 arm64 armhf
 Components: main
 Description: freemkv packages (https://freemkv.org/apt)
 MD5Sum:
- 9852a3545b79e211bec9ec9afa3d1868             5236 main/binary-amd64/Packages
- daf8d594cd89287fff22dc66f4d2ff2c             1790 main/binary-amd64/Packages.gz
- 0627974718a7b0936abdf4f6aa867b96             5235 main/binary-arm64/Packages
- f6d2193d6c1fb7bbb396665ad5271218             1793 main/binary-arm64/Packages.gz
- 31c6ac5d2edb76b35fa0c42073692aa9             2389 main/binary-armhf/Packages
- 4791a4506553cba92fbc0809708cbaa5             1077 main/binary-armhf/Packages.gz
+ 77f61d0ec612739133752a90733dc3d4             5236 main/binary-amd64/Packages
+ 68c019222610c21ca735e73f4ba516f5             1789 main/binary-amd64/Packages.gz
+ c4fc9a5410b028bdae7f5a43bb2fe5de             5235 main/binary-arm64/Packages
+ 9bbddd50f86e3afd899f38847c81717a             1789 main/binary-arm64/Packages.gz
+ fb1d13562cbd9e3dfee2bb993dc9760f             2389 main/binary-armhf/Packages
+ bb12caad2392d449f47fa03804236f49             1072 main/binary-armhf/Packages.gz
 SHA256:
- 2e28849e3d2b1f05e0133a61ec977af0fb234e4fef9ec7747218bf30c7c52e21             5236 main/binary-amd64/Packages
- cace7b8459f9e61f83eb21bfe2555cd1b0a26ae7f458a0e73cb87b9832a042be             1790 main/binary-amd64/Packages.gz
- d9fa7d8e5b2e50a21943359c58996b36db439a917042537bd50dbc2f2404ae23             5235 main/binary-arm64/Packages
- 9e651975adca8cd7947015ccabd230e0003f8234b3904e2101e93c0434d3ed0d             1793 main/binary-arm64/Packages.gz
- 764ef02962320e6bac7acaafc26e85b0ebcd54ec654e2a8563536183f3f13ade             2389 main/binary-armhf/Packages
- 791d5493338118c97ea420bda7cb7de8024bc8accb258147babb68de567d0925             1077 main/binary-armhf/Packages.gz
+ 447d24d1fb73e9a03282902e781dab82ed3fafa3920f56ec225aca5234e97ad9             5236 main/binary-amd64/Packages
+ 72be220c94d90a945f481fafc22472cd94dfc3879f40bce257ffba8fdb354e8b             1789 main/binary-amd64/Packages.gz
+ 844212596a95796fd91988f3a7fff59c156a98c21976f35915e53c56e5b54ad6             5235 main/binary-arm64/Packages
+ a93582e05cfa81dbfe7079bb7eed0593f59b699f0322e0af0def19b70db521d1             1789 main/binary-arm64/Packages.gz
+ 4bf687884010b9fcf7f320bed9fde44b99defcb3c0f263035652fe94df93126b             2389 main/binary-armhf/Packages
+ ce1e527e8cf16987cd0fe4546067e0d9bf17030e22e7444953b03ca5dd4ae51c             1072 main/binary-armhf/Packages.gz

@@ -1,39 +1,39 @@
 Package: freemkv
-Version: 1.8.11
+Version: 1.8.12
 Architecture: arm64
 Section: video
 Priority: optional
 Maintainer: Matthew Jackson <1085847+MattJackson@users.noreply.github.com>
-Installed-Size: 17536
+Installed-Size: 17601
 Depends: libadwaita-1-0 (>= 1.4~beta), libc6 (>= 2.39), libcairo2 (>= 1.2.4), libgcc-s1 (>= 4.2), libglib2.0-0t64 (>= 2.54.0), libgraphene-1.0-0 (>= 1.5.4), libgtk-4-1 (>= 4.9.3), ca-certificates
 Conflicts: freemkv-cli
 Replaces: freemkv-cli
 Homepage: https://freemkv.org
-Filename: pool/main/freemkv/freemkv_1.8.11_arm64.deb
-Size: 5207608
-MD5sum: 26cf9713c902a0c6cef2507f1e0daeef
-SHA1: 8ff6ddf2c7b2fce7727f60ed87a63fbaf9bf0994
-SHA256: 4ab4a9b4ccfcd2dd16c93c1c3a38993f3461613a6e28f2b3ad43c287e8798245
+Filename: pool/main/freemkv/freemkv_1.8.12_arm64.deb
+Size: 5188132
+MD5sum: 30ff84d68a2b41520031f4a7ba4c7dbd
+SHA1: d48c70c3b57db9df217320678840f96d48b5c444
+SHA256: 084cfde14bea35785af3678a634dd2c3346798758bb19f17e45e41fc48490888
 Description: Rip DVD, Blu-ray and UHD discs without re-encoding
  Native GTK4 desktop app and command-line interface for selecting titles,
  audio and subtitle tracks and saving them to MKV, MP4 or M2TS.
  Running freemkv without arguments opens the desktop app.
 
 Package: freemkv-cli
-Version: 1.8.11
+Version: 1.8.12
 Architecture: arm64
 Section: video
 Priority: optional
 Maintainer: Matthew Jackson <1085847+MattJackson@users.noreply.github.com>
-Installed-Size: 14073
+Installed-Size: 14331
 Conflicts: freemkv
 Replaces: freemkv
 Homepage: https://freemkv.org
-Filename: pool/main/freemkv-cli/freemkv-cli_1.8.11_arm64.deb
-Size: 4501858
-MD5sum: a8356a1681e1191a6bf58072597d166a
-SHA1: 22b3761387790e75a04bd9540ed2eac45a593f51
-SHA256: ad5b6105b689885fdfaa5f6997091f32e584c68cd0b6c0846c74619f72df77ca
+Filename: pool/main/freemkv-cli/freemkv-cli_1.8.12_arm64.deb
+Size: 4539020
+MD5sum: 8e48f65822a0808d41e6d41d89c25bd2
+SHA1: c494a41771183afaeced42160db60bc5d16a5cdd
+SHA256: e02f6996e87f1480afc33f624f1f2d8080ced8d57c3e7daf86440fb9606db8f3
 Description: Rip DVD, Blu-ray and UHD discs without re-encoding (command line)
  Static command-line build of freemkv for selecting titles, audio and
  subtitle tracks and saving them to MKV, MP4 or M2TS. It has no desktop
