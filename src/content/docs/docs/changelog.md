@@ -12,6 +12,28 @@ one version number.
 Release downloads are also available on GitHub:
 [freemkv releases](https://github.com/freemkv/freemkv/releases).
 
+## 1.8.12
+
+<small>2026-12-18</small>
+
+### Added
+
+- Optional **Default output audio** language override in Settings, the `--default-audio-language` CLI flag, and server settings. Defaults to *Disc default* so the disc's own default audio track is preserved unless you choose a language.
+- The computer no longer goes to sleep while a disc is ripping, recovering or remuxing (#115). Only idle sleep is blocked, so the display can still turn off.
+
+### Changed
+
+- Translations are managed on [Weblate](https://hosted.weblate.org/engage/freemkv/). The README shows each language's progress and how to help (#109).
+
+### Fixed
+
+- Blu-ray and DVD track handling: Blu-ray discs that open with a short studio-logo intro no longer miss audio or subtitle tracks from the main feature, widescreen (16:9) DVDs with non-standard subtitle tables no longer drop subtitle tracks, and commentary or audio-description tracks no longer take over as the default audio track ahead of the main audio.
+- VC-1 Blu-rays ripped to MKV play in sync at their full frame rate (#123).
+- Snap: updating the keydb works again after the snap updates itself, without a reinstall (#120).
+- External USB drive reliability & Linux drive detection: macOS and Linux now recover cleanly when a USB enclosure resets and reconnects, Linux detects `/dev/sr*` optical drives even without the `sg` kernel module loaded, disconnected drives report clearly as drive/connection errors instead of "disc may be dirty or scratched", and Pioneer unlocks are faster and more compatible with external USB-SATA enclosures.
+- Desktop, CLI, and server fixes: ripping a dual-layer DVD to a `.DVD` file no longer overwrites the ISO; stopping a TV server resume on the final episode preserves the staged ISO; confirming titles in Review advances the job; temporary NAS dropouts during Library delivery keep auto-retrying safely; and Linux/Windows desktop UI fixes (language switching, Settings memory leak, Movie-mode validation).
+- Security updates for the cookie, url, and serde_json libraries (RUSTSEC-2026-0594, RUSTSEC-2026-0592, RUSTSEC-2026-0649, RUSTSEC-2026-0650, RUSTSEC-2026-0659).
+
 ## 1.8.11
 
 <small>2026-11-22</small>
