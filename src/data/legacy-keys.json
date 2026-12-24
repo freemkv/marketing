@@ -7767,6 +7767,14 @@
     },
     {
       "basis": "projection",
+      "key": "pioneer/BDR-S12U/SAT%208F01/1.00/5c0abea2872c71b40e7246498afdcb59ba5bcfa363770d7d3cc29b140d70c623.tar",
+      "model": "BDR-S12U",
+      "new_key": "fw/pioneer/5c0abea2872c71b40e7246498afdcb59ba5bcfa363770d7d3cc29b140d70c623.tar",
+      "sha256": "5c0abea2872c71b40e7246498afdcb59ba5bcfa363770d7d3cc29b140d70c623",
+      "status": "published"
+    },
+    {
+      "basis": "projection",
       "key": "pioneer/BDR-S12U/SAT%208F01/1.02/7742f2f734aff857b77bb66694591e528a5f08430e61a2ccabf282dba736c9b6.tar",
       "model": "BDR-S12U",
       "new_key": "fw/pioneer/7742f2f734aff857b77bb66694591e528a5f08430e61a2ccabf282dba736c9b6.tar",
