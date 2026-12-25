@@ -12,7 +12,7 @@ concurrency:
 
 jobs:
   configure:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) && contains(format(',{0},', vars.CI_LINUX_ARM), ',configure,') && '["self-hosted","linux-arm"]' || '"ubuntu-latest"') }}
     timeout-minutes: 15
     env:
       CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
