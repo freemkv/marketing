@@ -12,6 +12,47 @@ one version number.
 Release downloads are also available on GitHub:
 [freemkv releases](https://github.com/freemkv/freemkv/releases).
 
+## 1.8.13
+
+<small>2026-12-25</small>
+
+### Added
+
+- App: TMDB matching on the disc page. With an API key in Settings, a disc is looked up when it opens, and the page shows the match with its poster or says why there is none. Search TMDB… lets you pick the right entry yourself. Settings has a key test, and a switch to look discs up only on request.
+- App: the disc page shows what the files will be called before you rip, with episode names in the title list.
+- App: `{year}` in the filename template.
+
+### Changed
+
+- App: a rip no longer replaces your files by surprise.
+  - **Overwrite existing files** in Settings is off by default. While it is off, a rip leaves every file and image already in the output folder alone and numbers its own, for example `Heat_t1 (2).mkv` or `Heat (2).iso`. Decrypted folders, and separate track files when the folder already has some, go to a numbered folder.
+  - A stopped rip keeps the part it wrote, and that file counts as taken too. To get the plain name again, delete it before you start over.
+  - Turn the switch on if a rip should replace files named after the disc itself, such as those of an earlier rip. A name that comes from TMDB, or that you typed, still never replaces a file: if it is taken, the disc's own name is used instead. Separate track files are replaced only if the output folder itself is named after the disc.
+  - An ISO copy that was stopped, or that has unreadable sectors, is continued in place with the switch on or off.
+  - While an ISO is being replaced, the old one waits beside it as `Heat.replaced.iso` until the rip ends, and comes back if nothing could be read. If there is no room for both, the old one goes first. If the computer crashes in between, that file stays: check the new image, then delete the old one yourself.
+  - Ripping titles in several passes no longer overwrites or deletes a finished ISO of the same disc in the output folder.
+- App: an edited Name is now used for movie files too, not only for episodes and library folders.
+- The overall progress bar on a multi-title rip now shows the estimated time left for the whole batch. In a multi-pass rip it also follows the real wait more closely: reading the disc counts for 94% of the bar and converting to MKV for the rest (#111).
+- Opening a movie or disc now starts the title list at the very top instead of scrolling to the middle (#108).
+
+### Fixed
+
+- Widescreen (16:9) DVDs: 1.8.12 often took the wrong subtitles, so they came out misplaced or empty, mostly on discs with one subtitle language. This is fixed. **If you ripped a widescreen DVD with 1.8.12 and its subtitles look wrong or are missing, rip it again.**
+- Blu-ray: labels such as "Commentary" no longer land on the wrong track when a disc shares tracks between several versions of a film.
+- MKV files state the right number of audio channels when a film opens with a short stereo logo. A 5.1 or 7.1 track was listed as stereo; the sound itself was always complete.
+- If a drive loses its connection while a disc is being scanned, you now see a drive error. The disc could show up with titles missing instead.
+- Linux: a USB drive that disconnects for a few seconds during a rip is found again. On macOS and Linux, a second drive of the same model is no longer used in its place.
+- Pioneer drives in external USB-SATA enclosures: scanning a disc now uses longer transfers wherever the drive's memory has room for them, because the short ones made some enclosures hang and disconnect. Where there is no room, the short ones are still used. A Pioneer drive that an older version was using may need to be switched off and on once after the update.
+- App: the start screen notices a drive you connect after launch, or one that was gone for a moment. No restart is needed.
+- App: opening a folder you are not allowed to read now shows the system's error instead of "That folder isn't a disc folder". On Linux, a folder on a network share that does not answer no longer freezes the window.
+- Linux: the Season, Disc and First episode fields show for every Kind except Movie, as on macOS and Windows.
+- Linux: the "freemkv X.Y.Z — ready" startup line is visible again in the log pane (#110).
+- Linux: title-tree connector lines line up with the expander arrows on both standard and HiDPI displays (#108).
+- Server: Stop now ends a scan started from the dashboard while it is waiting for the key service, instead of saying a minute later that it timed out.
+- Server: when the share with your ISOs does not answer as a Library remux starts, the remux is tried again by itself. It used to stop and ask you to start over.
+- Server: on some discs, mostly UHD, the data on its way from the drive is encrypted too. If the drive lost its USB connection during a rip of such a disc and came back, the rest of the disc image could be unusable. The server now sets the drive up again first. If it cannot, the first pass stops, and Resume goes on from what was read. In a retry pass it tries only if that pass had still recovered something; otherwise, or if it cannot, the retries end and the rip goes on with what it has. If this happened to one of your rips, make it again.
+- Server: correcting a disc to a movie while its rip starts no longer files every episode under the film.
+
 ## 1.8.12
 
 <small>2026-12-18</small>
