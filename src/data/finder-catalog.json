@@ -84037,6 +84037,123 @@
           "packages": [
             {
               "advertised_versions": [
+                "1.00"
+              ],
+              "brand": "PIONEER",
+              "bytes": 2017792,
+              "components": [
+                {
+                  "identity_key": "pioneer:8F01:ID43:1.00:kernel",
+                  "member": "components/S8F01430.100.enc",
+                  "revision": "1.00",
+                  "role": "kernel",
+                  "sha256": "c6bcdb46b8a1f575a2fe21838cdff7df466d68dfe62e1e136f6a26ff62591f22"
+                },
+                {
+                  "identity_key": "pioneer:8F01:ID43:1.00:normal",
+                  "member": "components/S8F01431.100.enc",
+                  "revision": "1.00",
+                  "role": "normal",
+                  "sha256": "672479aeccf203ae7cb5cf46c6e06aef25ddbd24ba091ddd81feafdb41894f2d"
+                }
+              ],
+              "embedded_model": "BDR-S12U",
+              "family_id": "3e23a046de506ce2",
+              "family_scheme": "pioneer.hardware.v7",
+              "filename": "BDR-S12U_1.00_8F01_ID43_5c0abea2.tar",
+              "generated_date": "19/01/10",
+              "internal_model": "BDR-212T",
+              "is_uhd": true,
+              "kernel_revision": "1.00",
+              "kernel_selection_reason": null,
+              "kernel_sha256": "c6bcdb46b8a1f575a2fe21838cdff7df466d68dfe62e1e136f6a26ff62591f22",
+              "key": "fw/pioneer/5c0abea2872c71b40e7246498afdcb59ba5bcfa363770d7d3cc29b140d70c623.tar",
+              "modifiable": false,
+              "normal_sha256": "672479aeccf203ae7cb5cf46c6e06aef25ddbd24ba091ddd81feafdb41894f2d",
+              "origin_details": [
+                {
+                  "approval": null,
+                  "category": "oem",
+                  "firmware": {
+                    "bytes": 70144,
+                    "filename": "S8F01430.100.enc",
+                    "md5": "ab7a8e85401656e3016e1e30b8765811",
+                    "member": "components/S8F01430.100.enc",
+                    "role": "kernel",
+                    "sha256": "c6bcdb46b8a1f575a2fe21838cdff7df466d68dfe62e1e136f6a26ff62591f22"
+                  },
+                  "originals": [
+                    {
+                      "bytes": 294154261,
+                      "filename": "Pioneer_BDR_firmware_pack_2022.11.03.zip",
+                      "filenames": [
+                        "Pioneer_BDR_firmware_pack_2022.11.03.zip"
+                      ],
+                      "md5": "af1de098352611faff83a4e06bbd5fd4",
+                      "sha256": "30eab27220c87ce7d9131b72c32f7973d4543d2da993630dcce5cdd495f7b1cf",
+                      "urls": []
+                    }
+                  ],
+                  "reconstruction": null,
+                  "source_kind": null
+                },
+                {
+                  "approval": {
+                    "allow_hoard": true,
+                    "allow_publish": true,
+                    "approved_at": "2026-12-24",
+                    "approved_by": "matthew"
+                  },
+                  "category": "dump",
+                  "firmware": {
+                    "bytes": 1945600,
+                    "filename": "S8F01431.100.enc",
+                    "md5": "00712d742b59979ff94f0ff03de819aa",
+                    "member": "components/S8F01431.100.enc",
+                    "role": "normal",
+                    "sha256": "672479aeccf203ae7cb5cf46c6e06aef25ddbd24ba091ddd81feafdb41894f2d"
+                  },
+                  "originals": [
+                    {
+                      "bytes": 2017792,
+                      "filename": "BD-RW_BDR-S12U_1.00.dump.kernel-normal.tar",
+                      "filenames": [
+                        "BD-RW_BDR-S12U_1.00.dump.kernel-normal.tar"
+                      ],
+                      "md5": "d099ce4c2e64e9abe3bab82f37f4e72c",
+                      "sha256": "104fefd5b88a66ae1bbeefde29f2e155fee0fcc39e6451385713195f02e8d910",
+                      "urls": []
+                    }
+                  ],
+                  "reconstruction": null,
+                  "source_kind": "drive-dump"
+                }
+              ],
+              "packageType": "pioneer-installer",
+              "product_identity": {
+                "model": "BDR-S12U",
+                "product": "BD-RW   BDR-S12U",
+                "product_suffix": "",
+                "revision": "1.00",
+                "vendor": "PIONEER"
+              },
+              "receiver_reverse": false,
+              "receiver_xor_offsets": [
+                92416,
+                488192
+              ],
+              "recommended": true,
+              "revision": "1.00",
+              "selection": "direct-match",
+              "sha256": "5c0abea2872c71b40e7246498afdcb59ba5bcfa363770d7d3cc29b140d70c623"
+            }
+          ],
+          "revision": "1.00"
+        },
+        {
+          "packages": [
+            {
+              "advertised_versions": [
                 "1.01",
                 "1.01EU"
               ],
