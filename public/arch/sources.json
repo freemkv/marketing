@@ -1,28 +1,28 @@
 [
   {
-    "file": "freemkv-1.8.12-1-aarch64.pkg.tar.zst",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.12/freemkv-aarch64.pkg.tar.zst",
-    "sha256": "ba578a1e84b97fe5b8b8d0abc7edd1c91504c06a166bd0fb54247a9f5c48d19a"
+    "file": "freemkv-1.8.13-1-aarch64.pkg.tar.zst",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-aarch64.pkg.tar.zst",
+    "sha256": "1e31ff59ace5654d66d336aec40935d70a409620d68c2982c18f4479db213f7f"
   },
   {
-    "file": "freemkv-1.8.12-1-x86_64.pkg.tar.zst",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.12/freemkv-x86_64.pkg.tar.zst",
-    "sha256": "9b674eff292fa784732b1f2c59edf35effab0585cd734ba081dc2e4ece656d3b"
+    "file": "freemkv-1.8.13-1-x86_64.pkg.tar.zst",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-x86_64.pkg.tar.zst",
+    "sha256": "ccb8be17c7521ad43396c73639eab132cd5ca4fa27291e1d7c7d866a60b3b9d1"
   },
   {
-    "file": "freemkv-cli-1.8.12-1-aarch64.pkg.tar.zst",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.12/freemkv-cli-aarch64.pkg.tar.zst",
-    "sha256": "6f49c7b89c988a5f93ae7e05e822368c7a417a301270ec77c67684c15bc27882"
+    "file": "freemkv-cli-1.8.13-1-aarch64.pkg.tar.zst",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-cli-aarch64.pkg.tar.zst",
+    "sha256": "39b7c42d60f89a02ea93fb0afbeb10aa14a8957401e138b2fb595a11ed432764"
   },
   {
-    "file": "freemkv-cli-1.8.12-1-armv7h.pkg.tar.zst",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.12/freemkv-cli-armv7h.pkg.tar.zst",
-    "sha256": "3a881051eb2e40f5031608180afbe32bcda2ed4dc52636e0bfe1370b7fd09ef8"
+    "file": "freemkv-cli-1.8.13-1-armv7h.pkg.tar.zst",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-cli-armv7h.pkg.tar.zst",
+    "sha256": "3f18dcdcab27f83992a450d53eb0b67d3a98044df475c2935f98a38c95b82d2b"
   },
   {
-    "file": "freemkv-cli-1.8.12-1-x86_64.pkg.tar.zst",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.12/freemkv-cli-x86_64.pkg.tar.zst",
-    "sha256": "31b58c47c2e7c8b5f78b69192bce2f4491b732bbc27251feeea0ea9b08509d77"
+    "file": "freemkv-cli-1.8.13-1-x86_64.pkg.tar.zst",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-cli-x86_64.pkg.tar.zst",
+    "sha256": "9b2e2940408dd1a49fb1a8b6d3a732ded427a940315caa95d856bfe7e3500512"
   },
   {
     "file": "freemkv-flash-0.18.4-1-aarch64.pkg.tar.zst",
