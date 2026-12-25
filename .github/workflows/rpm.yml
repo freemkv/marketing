@@ -28,11 +28,14 @@ concurrency:
 
 jobs:
   build:
-    runs-on: ubuntu-24.04
+    runs-on: ${{ fromJSON((!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) && contains(format(',{0},', vars.CI_LINUX_ARM), ',rpm-build,') && '["self-hosted","linux-arm"]' || '"ubuntu-24.04"') }}
     timeout-minutes: 20
     outputs:
       repomd: ${{ steps.publish.outputs.repomd }}
     steps:
+      - name: Install gh, which GitHub's own machines have
+        if: runner.environment == 'self-hosted'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gh && gh --version | head -1
       - uses: actions/checkout@v5
         with:
           ref: dev

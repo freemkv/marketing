@@ -25,8 +25,11 @@ concurrency:
 
 jobs:
   announce:
-    runs-on: ubuntu-latest
+    runs-on: ${{ fromJSON((!github.event.pull_request || github.event.pull_request.head.repo.full_name == github.repository) && contains(format(',{0},', vars.CI_LINUX_ARM), ',announce,') && '["self-hosted","linux-arm"]' || '"ubuntu-latest"') }}
     steps:
+      - name: Install gh, which GitHub's own machines have
+        if: runner.environment == 'self-hosted'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq gh && gh --version | head -1
       - uses: actions/checkout@v5
         with:
           ref: ${{ github.sha }}
