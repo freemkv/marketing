@@ -1,18 +1,18 @@
 Package: freemkv-cli
-Version: 1.8.13
+Version: 1.8.14
 Architecture: armhf
 Section: video
 Priority: optional
 Maintainer: Matthew Jackson <1085847+MattJackson@users.noreply.github.com>
-Installed-Size: 14018
+Installed-Size: 14188
 Conflicts: freemkv
 Replaces: freemkv
 Homepage: https://freemkv.org
-Filename: pool/main/freemkv-cli/freemkv-cli_1.8.13_armhf.deb
-Size: 4611518
-MD5sum: 5b0737339356cf52cbea57dc62cdd492
-SHA1: 72d46278efdffeb0835b558193717b5b1f7c7878
-SHA256: 5fb8a673185ffb93338de0ef22f38f264a25e72ed9058375deaf4fc73486a342
+Filename: pool/main/freemkv-cli/freemkv-cli_1.8.14_armhf.deb
+Size: 4652660
+MD5sum: fd9da1770ab7fc1fab80abebc64fa681
+SHA1: 31725b058b7885c07008717794d7add96cd9a44e
+SHA256: 698c480d58fea277cd76577c838c01e16a7cbe73dabeab1db473a5af31e7a274
 Description: Rip DVD, Blu-ray and UHD discs without re-encoding (command line)
  Static command-line build of freemkv for selecting titles, audio and
  subtitle tracks and saving them to MKV, MP4 or M2TS. It has no desktop
