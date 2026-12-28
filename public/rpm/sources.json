@@ -1,28 +1,28 @@
 [
   {
-    "file": "freemkv-1.8.13-1.aarch64.rpm",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-aarch64.rpm",
-    "sha256": "b55e63c317318e4dde7e66f03d97b84f70acea076cfab6e162f78fe7a296cf7a"
+    "file": "freemkv-1.8.14-1.aarch64.rpm",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.14/freemkv-aarch64.rpm",
+    "sha256": "e9460e1a049afb720f3c382c72e1b1b2375b9768ac71798667c24d689ca9462d"
   },
   {
-    "file": "freemkv-1.8.13-1.x86_64.rpm",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-x86_64.rpm",
-    "sha256": "f5f3271ae57bcf101dbacbb5c65c8f408f7a2eea8ff4b7bcb165ac39184a6362"
+    "file": "freemkv-1.8.14-1.x86_64.rpm",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.14/freemkv-x86_64.rpm",
+    "sha256": "dff0f984eac5a815afa6bb4b2697cd91b837fc03df95edaddeee32bd6a032436"
   },
   {
-    "file": "freemkv-cli-1.8.13-1.aarch64.rpm",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-cli-aarch64.rpm",
-    "sha256": "8802887329660ac110a0d28b41dbac21113c29fc63cb552253b7ab8a6534dc08"
+    "file": "freemkv-cli-1.8.14-1.aarch64.rpm",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.14/freemkv-cli-aarch64.rpm",
+    "sha256": "ab3152f2b6e54bbcad54cfd365e8892b3cbdbcd7feaac98fcea5f2d0173f9359"
   },
   {
-    "file": "freemkv-cli-1.8.13-1.armv7hl.rpm",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-cli-armv7hl.rpm",
-    "sha256": "7fee9351fc55020c03eccaa599350e2b91e239827c70e233f2ddec0bb76e991e"
+    "file": "freemkv-cli-1.8.14-1.armv7hl.rpm",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.14/freemkv-cli-armv7hl.rpm",
+    "sha256": "805775bcf8c1fe74cc3817057c410c93b7d5bb8b3ed68d7f25674ab45e232145"
   },
   {
-    "file": "freemkv-cli-1.8.13-1.x86_64.rpm",
-    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.13/freemkv-cli-x86_64.rpm",
-    "sha256": "4cb3c9866fad2367b0ac6e5ba53683428c4835dfe6ae5899d2b01717e93f0d20"
+    "file": "freemkv-cli-1.8.14-1.x86_64.rpm",
+    "url": "https://github.com/freemkv/freemkv/releases/download/v1.8.14/freemkv-cli-x86_64.rpm",
+    "sha256": "d0e2bee318eb36ad2eda53a302b281cc36b5de6443e4332c88b86b0698f38d82"
   },
   {
     "file": "freemkv-flash-0.18.4-1.aarch64.rpm",
