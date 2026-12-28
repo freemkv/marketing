@@ -22,7 +22,23 @@ freemkv <source> <dest> --log-level 3 --log-file freemkv-debug.log
 
 In freemkv-library, enable the Debug toggle in the web UI (or `POST /api/debug`), reproduce the problem, then collect the container logs.
 
-In the **desktop app** (macOS, Windows, and Linux), the log panel shows the same detail as `--log-level 3` as the rip runs — no flags to set. Use the copy button on the panel to grab it for a bug report.
+In the **desktop app** (macOS, Windows, and Linux):
+
+1. Choose **Help → Show Log File**. If there is no log yet, the app offers to turn on **Debug**; accept it.
+2. Repeat what went wrong.
+3. Choose **Help → Show Log File** again and attach the selected `log.txt`.
+
+The same button is in **Settings → Advanced**, next to **Log detail**. The app writes the file only while Log detail is **Verbose** or **Debug**, and a change applies at once. A log over 8 MB is kept as `log.old.txt` when a new one is started.
+
+| System | Desktop log file |
+|---|---|
+| Windows | `%LOCALAPPDATA%\freemkv\log.txt` |
+| macOS | `~/Library/Application Support/freemkv/log.txt` |
+| Linux | `~/.local/share/freemkv/log.txt` |
+| Flatpak | `~/.var/app/org.freemkv.FreeMKV/data/freemkv/log.txt` |
+| Snap | under `~/snap/freemkv/current/` |
+
+**Show Log File** is new in 1.8.15. In 1.8.14 and earlier, set Log detail to **Debug**, restart the app and open the file yourself; on Windows it was `%APPDATA%\freemkv\log.txt`.
 
 For where files (config, keys, logs, staging, output) live, see your platform page: [Windows](/docs/platforms-windows/), [macOS](/docs/platforms-macos/), or [Linux](/docs/platforms-linux/).
 
@@ -131,6 +147,22 @@ If you have keys but the rip still fails at the drive handshake (the error says 
 - Make sure nothing else is using the disc; a busy drive can refuse to start a secure session.
 
 Re-run with `--log-level 3` (writes `./log.txt`) and attach the log if you open an issue.
+
+## Blu-ray subtitles appear late
+
+Files made before 1.8.15 can show Blu-ray and UHD subtitles a second or more late in players that read little ahead. The times in the file are right, but each subtitle was stored after the video it belongs to. New rips are not affected. To repair a file without ripping again, copy it once with [FFmpeg](https://ffmpeg.org/):
+
+```bash
+ffmpeg -i old.mkv -map 0 -c copy new.mkv
+```
+
+This stores the subtitles beside their video and does not re-encode anything.
+
+## E9056 with an external drive
+
+The rip finished, but the drive did not confirm in time that everything was written. Before 1.8.15 freemkv waited 60 seconds without progress, which a slow USB drive can need just to empty its cache; update first. Since 1.8.15 a local drive gets 4.5 minutes, and a network folder 60 seconds.
+
+The file is probably complete: play it to the end before you delete the source. If the error comes back on 1.8.15 or later, check the cable, the USB port and the drive's health.
 
 ## Bad sectors on a disc
 

@@ -86,6 +86,12 @@ sudo snap connect freemkv:optical-write
 
 The two `connect` lines give the snap access to the optical drive (read, and write for tray and drive commands); they are needed until the Snap Store grants automatic connection. Updates arrive through `snap refresh`.
 
+The snap can write to your home folder (not its hidden folders). To save to a USB drive or another disk under `/media` or `/mnt`, allow it once:
+
+```bash
+sudo snap connect freemkv:removable-media
+```
+
 #### Native .deb package
 
 For **x86_64 Ubuntu 24.04 and Linux Mint 22**, download `freemkv-amd64.deb`, then install it from your download directory:
@@ -204,7 +210,7 @@ A `.deb` installed from a downloaded file does not update itself; add the [APT r
 | What | Location |
 |---|---|
 | Desktop settings | `$XDG_DATA_HOME/freemkv/gui-settings.json`, normally `~/.local/share/freemkv/gui-settings.json`; for either Flatpak, `~/.var/app/org.freemkv.FreeMKV/data/freemkv/gui-settings.json` |
-| Desktop diagnostic log | `log.txt` in the same folder, written only when the app's log level is **Verbose** or debug messages are on |
+| Desktop diagnostic log | `log.txt` in the same folder. For the Snap, both files are under `~/snap/freemkv/current/`. Written only when **Settings → Advanced → Log detail** is **Verbose** or **Debug**. **Help → Show Log File** opens the folder with the file selected. |
 | Finished movies | The output location you choose before ripping; the desktop app suggests your XDG Videos folder |
 | AACS keys | See [Decryption Keys](/docs/decryption-keys/) |
 | CLI diagnostic log | Off by default; `--log-level 3` writes `log.txt` in the current folder |
@@ -234,6 +240,7 @@ The Docker configuration needs access to the optical devices. The supplied examp
 - **Permission denied when opening the program:** make the standalone binary or AppImage executable with `chmod +x`.
 - **AppImage cannot mount:** try the extraction command under [First launch](#first-launch).
 - **No drive is available:** check the connection, close other disc software and review [Drive access](#drive-access). For Docker, also check the device configuration.
+- **The Snap cannot write to a USB drive:** run `sudo snap connect freemkv:removable-media` (see [Snap Store](#snap-store)).
 - **A movie is missing:** check the output location selected for that rip.
 
 ## See also

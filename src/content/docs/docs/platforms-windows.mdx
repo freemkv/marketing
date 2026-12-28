@@ -99,7 +99,7 @@ Settings and ripped movies are separate from program files, so updating or remov
 | What | Location |
 |---|---|
 | Desktop settings | `%APPDATA%\freemkv\gui-settings.json` |
-| Desktop diagnostic log | `log.txt` in the same folder, written only when the app's log level is **Verbose** or debug messages are on |
+| Desktop diagnostic log | `%LOCALAPPDATA%\freemkv\log.txt` (up to 1.8.14: `%APPDATA%\freemkv\log.txt`). Written only when **Settings → Advanced → Log detail** is **Verbose** or **Debug**. **Help → Show Log File** opens the folder with the file selected. |
 | Finished movies | The output location you choose before ripping; the desktop app suggests your `Videos` folder |
 | AACS keys | See [Decryption Keys](/docs/decryption-keys/) |
 | CLI diagnostic log | Off by default; `--log-level 3` writes `log.txt` in the current folder |
@@ -125,7 +125,8 @@ For automatic ripping through a browser, see [freemkv-library](/docs/library/) f
 ## Troubleshooting
 
 - **Windows protected your PC:** review [First launch](#first-launch).
-- **A black window flashes and closes:** you double-clicked the standalone CLI. Use a terminal, or install the app and open `freemkv.exe`.
+- **The app does not open and shows no message:** 1.8.14 did not start on Windows. Install 1.8.15 or later.
+- **A black window opens when you double-click the download:** that file is the command line only. Use it in a terminal, or install the app and open `freemkv.exe`. Before 1.8.15 the window closed again at once.
 - **PowerShell says the command is not recognized:** after installing, open a new terminal. For portable or CLI files, check the filename, current folder and leading `.\`.
 - **No drive is available:** check the connection, close other disc software and review [Drive access](#drive-access).
 - **A movie is missing:** check the output location selected for that rip.

@@ -7,7 +7,7 @@ The desktop app uses the same reading and muxing engine as the CLI. Open a disc,
 
 ## Source and readiness
 
-**Open disc** scans an optical drive. **Open file or ISO** opens an existing source without reading a physical disc. The startup log shows the application version immediately.
+**Open disc** scans an optical drive. **Open file or ISO** opens an existing source without reading a physical disc. The startup log shows the application version immediately. An ISO you opened is not scanned again when you press **Rip**, as long as the file has not changed.
 
 A successful optical scan establishes that a disc is present. A confirmed empty tray shows no disc; a failed scan does not prove the tray is empty. Permission, structure, and read failures appear in the log when you explicitly open the source. Disc presence alone does not guarantee that decryption keys are available.
 
@@ -39,6 +39,10 @@ For a German presentation with all of its audio tracks, set **Settings → Prese
 Leave **Presentation language** blank to use the requested **Audio: language(s)** as the selection fallback. Blank plus **Audio: All** expresses no presentation-language preference: when a supported DVD root menu offers language-dependent launch choices, automatic selection stops for review rather than assuming German, English, or the first title. An unmatched language, ambiguous choices, or incomplete launch proof also requires review. Titles remain available to check explicitly; explicit title choices take precedence.
 
 **Settings → Language** changes interface text only. It never supplies the presentation preference. Authored launch choices are not a universal DVD menu interpreter or proof that standalone titles are TV episodes.
+
+## Log file
+
+**Help → Show Log File**, also in **Settings → Advanced**, opens the folder with the app's log selected. If there is none yet, it offers to turn on **Debug**. See [Capturing a debug log](/docs/troubleshooting/#capturing-a-debug-log) for where the file is on each system.
 
 ## Remembering choices
 
