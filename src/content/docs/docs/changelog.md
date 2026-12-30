@@ -12,6 +12,49 @@ one version number.
 Release downloads are also available on GitHub:
 [freemkv releases](https://github.com/freemkv/freemkv/releases).
 
+## 1.8.15
+
+<small>2026-12-30</small>
+
+### Added
+
+- App: **Show Log File** in the Help menu and in Settings ▸ Advanced opens the folder with the log file selected. If there is no log yet, it offers to turn on Debug for you.
+
+### Changed
+
+- App: ripping an ISO you opened starts sooner. The disc structure read when you opened it is used again, as long as the file has not changed.
+- When the key service answers a rip with "not found", the log says whether the service accepted your token.
+- App: **Log detail** applies at once, without a restart. A large log is kept as `log.old.txt` when a new one starts, instead of being deleted.
+- Windows app: the log file is now in `%LOCALAPPDATA%\freemkv`. An existing log is moved there.
+
+### Fixed
+
+- **The Windows app starts again.** 1.8.14 closed at launch on every Windows PC, installed or portable, without a message. If you have 1.8.14 on Windows, please update.
+- **Blu-ray subtitles** could appear late, by a second or more, in some players: they were stored in the file after the video they belong to. New rips are right. To repair a file you already have, without ripping again: `ffmpeg -i old.mkv -map 0 -c copy new.mkv`.
+- **E9056 on external drives:** a rip to a slow USB drive no longer fails with "could not be confirmed written to disk" because the drive needs more than a minute to finish writing. It now gets 4.5 minutes.
+- **MKV files** now state their full size inside the file. Without it, `mkvmerge` could hang on them.
+- **DVD: missing audio and subtitle tracks** (#127): when a disc holds each episode twice, one version per language, both versions now list all the tracks stored with their video.
+- Error messages no longer say "Error" twice.
+- Windows: freemkv no longer needs the Visual C++ runtime, so it also starts on a clean PC.
+- Windows command line: double-clicking `freemkv-x86_64-windows.exe` now keeps its window open and says where to get the app. That file is the command line; the app is in the `-setup.exe` and the `.zip`.
+- **LG and ASUS drives** that unlock but do not give their Volume ID stay unlocked. They used to fail with E7024.
+- **HD DVD: a movie file stored in several places on the disc** is now decrypted correctly.
+- **HD DVD: video after an unreadable spot** is no longer written as garbled picture when the disc shows that its key information changed there. It is left out and counted as damage.
+- App: after a rip that found no key, Start no longer asks the key sources again when nothing has changed. Change a key setting, the keydb or the titles, or switch between titles and the whole disc, and it asks again.
+- A sector that makes the drive hang while the keys are looked up counts as damage. It could end a title rip.
+- **HD DVD: damage between an unencrypted and an encrypted part** no longer ends the rip with E7013.
+- Key service: a redirect, a status such as 400 or 405, or a damaged answer is now E7041 ("check the URL") instead of E7040 or E7028. More invisible characters pasted with the URL or token are removed.
+- macOS and Windows app: Open Disc, and dropping a file on the window, no longer freeze the window while a drive or network share is slow to answer.
+- App: Start no longer freezes the window when the keydb or the image is on a network share that does not answer.
+- Stop works while a slow key database is being read, also one on a network share that does not answer.
+- Linux Snap: when freemkv may not write to a removable drive, it says which command allows it: `sudo snap connect freemkv:removable-media`.
+- Arch Linux: the packages depend on `libgcc` instead of `gcc-libs`.
+- Server: with "capture without keys" on, a key service address that is empty or cannot be used is named as the cause, instead of "no key found".
+- Server: the page has a Stop button for the disc image being muxed and for those waiting. Stopping leaves no error and no partial file behind.
+- Server: Stop ends a drive's scan right away instead of waiting for it to finish.
+- Server: a finished disc image whose mux you stop stays stopped until you press Start on its card. It used to start again after 10 seconds.
+- Server: moving a large file to a slow drive on macOS or Windows is no longer taken for stalled.
+
 ## 1.8.14
 
 <small>2026-12-28</small>
