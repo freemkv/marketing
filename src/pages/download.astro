@@ -212,6 +212,20 @@ const cliPlatforms = [
     ],
     footnote: linuxHelp,
   },
+  {
+    name: 'FreeBSD',
+    os: 'freebsd',
+    methods: [
+      {
+        title: 'Download',
+        hint: 'experimental · not yet tried on a real drive',
+        builds: [
+          { key: 'freebsd-x64', arch: 'x86_64', label: 'FreeBSD 15.1+', file: 'freemkv-cli-x86_64-freebsd' },
+        ],
+      },
+    ],
+    footnote: 'Setup and drive access: <a href="/docs/platforms-freebsd/">FreeBSD guide</a>.',
+  },
 ];
 
 import DownloadCards from '../components/DownloadCards.astro';
@@ -330,7 +344,7 @@ import '../styles/site.css';
           <h2 class="section-title">freemkv CLI</h2>
           <p class="section-lead">
             Command line only, with no desktop dependencies: for servers, scripts
-            and SSH sessions. Windows, macOS &amp; Linux (Intel &amp; ARM).
+            and SSH sessions. Windows, macOS &amp; Linux (Intel &amp; ARM), and FreeBSD (experimental).
           </p>
 
           <!-- Version picker + detected-platform banner (JS-enhanced) -->
@@ -457,10 +471,12 @@ import '../styles/site.css';
             var p = uad.platform.toLowerCase();
             if (/win/.test(p)) os = 'windows';
             else if (/mac/.test(p)) os = 'macos';
+            else if (/freebsd/.test(p)) os = 'freebsd';
             else if (/linux|android|chrome os/.test(p)) os = 'linux';
           }
           if (!os) {
             os = /Win/i.test(ua) ? 'windows'
+              : /FreeBSD/i.test(ua) ? 'freebsd'
               : /Mac|iPhone|iPad/i.test(ua) ? 'macos'
               : /Linux|Android/i.test(ua) ? 'linux' : '';
           }
@@ -502,6 +518,7 @@ import '../styles/site.css';
             'macos-arm64': 'macOS · Apple Silicon', 'macos-x64': 'macOS · Intel',
             'linux-x64': 'Linux · x86_64', 'linux-arm64': 'Linux · aarch64',
             'windows-x64': 'Windows · x86_64', 'windows-arm64': 'Windows · ARM64',
+            'freebsd-x64': 'FreeBSD · x86_64',
           };
           if (pretty[detectedKey]) {
             // Light up every toolbar's banner.

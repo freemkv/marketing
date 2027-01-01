@@ -52,7 +52,7 @@ freemkv rips the **main title** by default (one file), for any source —
 rip every title on the disc (one file each, to a directory); run `freemkv info
 disc://` to list titles with durations.
 
-Available for Windows, macOS, and Linux. See the **[CLI reference](/docs/cli/)**.
+Available for Windows, macOS, and Linux, and as an [experimental build for FreeBSD](/docs/platforms-freebsd/). See the **[CLI reference](/docs/cli/)**.
 
 **freemkv app**: the same program with a window — pick titles and tracks, choose an output format, and watch live progress — and every CLI command still works. Install the app *or* the command-line-only CLI, not both ([Install](/docs/install/)). Available on Windows, macOS and Linux (GTK4 + libadwaita, from the APT repository, the Snap Store or FlatPark, or as a `.deb`, Flatpak or AppImage download). See the **[macOS](/docs/platforms-macos/)**, **[Windows](/docs/platforms-windows/)** or **[Linux](/docs/platforms-linux/)** pages.
 
@@ -63,7 +63,7 @@ All three compose libfreemkv, the core library that handles drive access, sector
 ## Next steps
 
 - **[Install](/docs/install/)**: prebuilt binaries or build from source.
-- **[Platforms](/docs/platforms-windows/)**: per-OS setup, file locations, and drive access (Windows, macOS, Linux).
+- **[Platforms](/docs/platforms-windows/)**: per-OS setup, file locations, and drive access (Windows, macOS, Linux, FreeBSD).
 - **[CLI reference](/docs/cli/)**: every subcommand, flag, and stream URL.
 - **[Desktop app](/docs/desktop/)**: title and track selection, preferences, and progress.
 - **[Decryption Keys](/docs/decryption-keys/)**: what Blu-ray and UHD need.

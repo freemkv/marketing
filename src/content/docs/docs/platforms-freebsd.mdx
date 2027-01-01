@@ -1,0 +1,79 @@
+---
+title: FreeBSD (experimental)
+description: Install the experimental freemkv command line on FreeBSD and let a normal user open the optical drive.
+---
+
+:::caution[Experimental: not yet tried on a real drive]
+FreeBSD support is new. Every build is tested on a virtual CD drive, which proves that freemkv finds, opens and reads a drive through FreeBSD's CAM layer. Nobody has tried it with a real drive yet, so drive unlocking, AACS discs and USB enclosures are untested. Please [report how your drive does](https://github.com/freemkv/freemkv/issues).
+:::
+
+Only the **freemkv CLI** is available for FreeBSD. There is no desktop app, package or port.
+
+## Requirements
+
+- FreeBSD 15.1 or later, on **x86_64** (amd64). The program needs nothing outside the base system.
+- An optical drive that `camcontrol devlist`, run as root, shows with a `cd` and a `pass` name.
+
+## Install
+
+```sh
+fetch https://github.com/freemkv/freemkv/releases/latest/download/freemkv-cli-x86_64-freebsd
+fetch https://github.com/freemkv/freemkv/releases/latest/download/freemkv-cli-x86_64-freebsd.sha256
+sha256sum -c freemkv-cli-x86_64-freebsd.sha256
+```
+
+Then, as root:
+
+```sh
+install -m 755 freemkv-cli-x86_64-freebsd /usr/local/bin/freemkv
+```
+
+`freemkv --version` shows the installed version. To update, repeat these steps. To remove it, delete `/usr/local/bin/freemkv`.
+
+To build it yourself, see [Build from source](/docs/install/#build-from-source).
+
+## Drive access
+
+freemkv sends its commands through the drive's `/dev/pass*` device, which only root may open by default. Without access it stops with error E1001. To let a normal user in, add this to `/etc/devfs.rules`:
+
+```
+[localrules=10]
+add path 'pass*' mode 0660 group operator
+```
+
+If the file already has a ruleset that `/etc/rc.conf` names as `devfs_system_ruleset`, add only the `add path` line to it. Otherwise turn the new one on, and add yourself to the group, as root:
+
+```sh
+sysrc devfs_system_ruleset=localrules
+service devfs restart
+pw groupmod operator -m your-user-name
+```
+
+Log out and back in for the group to take effect.
+
+:::caution
+The rule covers the `pass` devices of hard disks too, and the `operator` group can read disks. Allow only users you trust with the whole machine.
+:::
+
+`/dev/cd*` and `/dev/xpt0` need no rule of their own.
+
+## Use
+
+```sh
+freemkv info disc://              # finds the drive itself
+freemkv info disc:///dev/cd0      # a drive you name; /dev/pass0 works too
+freemkv disc:// mkv://Movie.mkv
+```
+
+For Blu-ray and 4K UHD, name your key file with `--keydb`; see [Decryption Keys](/docs/decryption-keys/).
+
+## Troubleshooting
+
+- **No drive is found:** check as root that `camcontrol devlist` lists it with a `pass` name.
+- **E1001, permission denied:** follow [Drive access](#drive-access), then log in again. `ls -l /dev/pass*` should show the group `operator` with `rw`.
+- **Anything else:** run the command with `--log-level 3`, which writes `log.txt` in the current folder, and attach it to an [issue](https://github.com/freemkv/freemkv/issues).
+
+## See also
+
+- [CLI reference](/docs/cli/) for ripping commands and options
+- [Troubleshooting](/docs/troubleshooting/) for logs and shared fixes

@@ -27,6 +27,7 @@ export default defineConfig({
     '/platforms-windows': '/docs/platforms-windows/',
     '/platforms-macos': '/docs/platforms-macos/',
     '/platforms-linux': '/docs/platforms-linux/',
+    '/platforms-freebsd': '/docs/platforms-freebsd/',
     '/cli': '/docs/cli/',
     '/autorip': '/docs/library/',
     '/library': '/docs/library/',
@@ -101,6 +102,7 @@ export default defineConfig({
             { label: 'Windows', slug: 'docs/platforms-windows' },
             { label: 'macOS', slug: 'docs/platforms-macos' },
             { label: 'Linux', slug: 'docs/platforms-linux' },
+            { label: 'FreeBSD', slug: 'docs/platforms-freebsd' },
           ],
         },
         {
