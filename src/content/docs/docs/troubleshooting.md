@@ -40,7 +40,7 @@ The same button is in **Settings → Advanced**, next to **Log detail**. The app
 
 **Show Log File** is new in 1.8.15. In 1.8.14 and earlier, set Log detail to **Debug**, restart the app and open the file yourself; on Windows it was `%APPDATA%\freemkv\log.txt`.
 
-For where files (config, keys, logs, staging, output) live, see your platform page: [Windows](/docs/platforms-windows/), [macOS](/docs/platforms-macos/), or [Linux](/docs/platforms-linux/).
+For where files (config, keys, logs, staging, output) live, see your platform page: [Windows](/docs/platforms-windows/), [macOS](/docs/platforms-macos/), [Linux](/docs/platforms-linux/), or [FreeBSD](/docs/platforms-freebsd/).
 
 ## Sharing a profile (--share)
 
@@ -125,6 +125,7 @@ If `freemkv info disc://` reports no drive:
   freemkv info disc:///dev/sg4
   ```
 
+- On FreeBSD, `camcontrol devlist` (as root) must show the drive with a `pass` name, and a normal user needs a [devfs rule](/docs/platforms-freebsd/#drive-access).
 - Confirm your user has permission to access the device node.
 
 ## No decryption keys available

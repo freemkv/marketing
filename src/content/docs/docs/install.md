@@ -12,7 +12,7 @@ freemkv comes in two builds of the same program. **Install one or the other**, n
 
 Either way the command is `freemkv` and the CLI behaves identically.
 
-For per-OS setup (where files live, how to reach the optical drive, and platform quirks), see your **[platform page](/docs/platforms-macos/)** (macOS, Windows, Linux).
+For per-OS setup (where files live, how to reach the optical drive, and platform quirks), see your **[platform page](/docs/platforms-macos/)** (macOS, Windows, Linux, FreeBSD).
 
 ## Prebuilt downloads
 
@@ -23,6 +23,7 @@ Go to the **[Download](/download/)** page; it detects your OS and highlights the
 | **[Windows](/docs/platforms-windows/)** | `scoop install freemkv` ([Scoop](/docs/platforms-windows/#scoop)), the `freemkv-x86_64-windows-setup.exe` installer (adds `freemkv` to PATH) or portable `freemkv-x86_64-windows.zip`; ARM64: `freemkv-aarch64-windows-setup.exe` / `.zip` | `scoop install freemkv-cli`, `freemkv-cli-x86_64-windows.exe`, or `freemkv-cli-aarch64-windows.exe` for ARM64 |
 | **[macOS](/docs/platforms-macos/)** | `brew install --cask freemkv/tap/freemkv` for Apple Silicon; `freemkv-x86_64-macos.zip` for Intel | `brew install freemkv/tap/freemkv-cli` for Apple Silicon; `freemkv-cli-x86_64-macos` for Intel |
 | **[Linux](/docs/platforms-linux/)** | `sudo apt install freemkv` from the [APT repository](/docs/platforms-linux/#apt-repository-recommended) (Ubuntu 24.04+, Mint 22+, Debian 13+), `sudo dnf install freemkv` from the [RPM repository](/docs/platforms-linux/#rpm-repository-fedora-rhel-opensuse), `sudo pacman -S freemkv` from the [Arch repository](/docs/platforms-linux/#arch-linux-pacman-repository), `snap install freemkv` ([Snap Store](/docs/platforms-linux/#snap-store)), the Flatpak from [FlatPark](/docs/platforms-linux/#flatpak-from-flatpark), or `freemkv-amd64.deb` / `freemkv-arm64.deb`, `freemkv-x86_64-linux.AppImage` / `freemkv-aarch64-linux.AppImage`, `freemkv-x86_64-linux.flatpak` | `freemkv-cli` from the same APT, RPM or Arch repository, `freemkv-cli-{amd64,arm64,armhf}.deb`, or a static binary for x86_64, aarch64 or ARMv7 (32-bit Raspberry Pi OS) |
+| **[FreeBSD](/docs/platforms-freebsd/)** (experimental) | Not available | `freemkv-cli-x86_64-freebsd` for FreeBSD 15.1+ on x86_64 |
 
 Every asset has a matching `.sha256` checksum on its releases page: [freemkv](https://github.com/freemkv/freemkv/releases).
 
