@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v5
       - name: Install the library node needs, which GitHub's own machines have
         if: runner.environment == 'self-hosted'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq libatomic1
+        run: s=$(command -v sudo || true); $s apt-get update -qq && $s apt-get install -y -qq libatomic1
       - uses: actions/setup-node@v6
         with:
           node-version: 26
